@@ -14,7 +14,6 @@ import time
 from .blind_eval import prepare_blind_packet
 from .efficiency_study import build_plan, validate_results
 from .evaluation import runtime_metadata_from_manifest, case_input_hash
-from .token_policy import usage_summary
 
 
 def write_json(path, value):

@@ -46,3 +46,11 @@ exclude = [
     "/docs/open-source-intake",
     "/research",
 ]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["research", "examples", "docs"]
+
+[tool.ruff.lint]
+# 문법 오류(E9)와 pyflakes(F: 안 쓰는 import·변수, 정의 안 된 이름)만 본다. 서식은 건드리지 않는다.
+select = ["E9", "F"]

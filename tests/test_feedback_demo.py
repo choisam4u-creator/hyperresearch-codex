@@ -21,12 +21,12 @@ class FeedbackTests(unittest.TestCase):
         (self.run / name).write_text(json.dumps(value), encoding="utf-8")
 
     def test_strict_allowlist_drops_private_sentinels_and_unknown_strings(self):
-        secret = "PRIVATE_SENTINEL prompt source /Users/name raw-error account@example.test"
-        self.write_json("manifest.json", {"prompt": secret, "tier": "invented", "lang": "ko", "usage": [
-            {"step": secret, "backend": "mock", "seconds": 1.25, "usage": {"input_tokens": 10, "cached_input_tokens": 2, "output_tokens": 3}, "stderr": secret}],
-            "steps": [{"name": secret, "status": "ok", "error": secret}], "effective_config_snapshot": {"preset": "lean", "report_format": "facts", "private": secret}})
-        self.write_json("state.json", {"status": "failed", "error": secret, "path": secret})
-        self.write_json("quality.json", {"status": "review_required", "issues": [secret]})
+        sentinel = "PRIVATE_SENTINEL prompt source /Users/name raw-error account@example.test"
+        self.write_json("manifest.json", {"prompt": sentinel, "tier": "invented", "lang": "ko", "usage": [
+            {"step": sentinel, "backend": "mock", "seconds": 1.25, "usage": {"input_tokens": 10, "cached_input_tokens": 2, "output_tokens": 3}, "stderr": sentinel}],
+            "steps": [{"name": sentinel, "status": "ok", "error": sentinel}], "effective_config_snapshot": {"preset": "lean", "report_format": "facts", "private": sentinel}})
+        self.write_json("state.json", {"status": "failed", "error": sentinel, "path": sentinel})
+        self.write_json("quality.json", {"status": "review_required", "issues": [sentinel]})
         payload = build_feedback(self.run)
         encoded = json.dumps(payload)
         self.assertNotIn("PRIVATE_SENTINEL", encoded)

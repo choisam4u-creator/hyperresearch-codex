@@ -1274,7 +1274,6 @@ SEMANTIC_EVIDENCE_V1: For each sampled sentence, identify every atomic factual a
         sample_count = sampling.get("selected_count", len(checks)) if sampling else len(checks)
         findings = json.loads((self.dir / "findings.json").read_text(encoding="utf-8"))["findings"]
         cost = estimate_cost(self.m.data["usage"], self.cfg["budget"])
-        resolution_path = self.dir / "patcher_resolution.json"
         from .critique_policy import deterministic_report_checks
         fresh = deterministic_report_checks(report, self.prompt, self.lang)
         passed_structural = {check["id"] for check in fresh["checks"] if check["passed"]}

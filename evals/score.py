@@ -4,7 +4,6 @@
 이유를 따로 적는다.
 """
 import re
-from pathlib import Path
 
 CITE = re.compile(r"\[(S\d+)\]")
 MARKERS = {"ko": ("(판단)", "(출처 없음)", "(출처 불일치)"), "en": ("(judgment)", "(no source)", "(source mismatch)")}

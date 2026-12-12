@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from hprc import pipeline, mcp_server, vault
+from hprc import pipeline, mcp_server
 
 
 class PhaseOneIntegrationTests(unittest.TestCase):
