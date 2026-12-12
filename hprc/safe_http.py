@@ -73,7 +73,7 @@ def validate_url(url: str, allow_private_hosts: Sequence[str] = (),
             raise UnsafeURL("호스트의 DNS 주소를 확인할 수 없습니다") from error
         addresses = tuple(sorted({_ip(answer[4][0]).compressed for answer in answers if len(answer) >= 5 and answer[4]}))
         if not addresses:
-            raise UnsafeURL("호스트의 DNS 주소를 확인할 수 없습니다")
+            raise UnsafeURL("호스트의 DNS 주소를 확인할 수 없습니다") from None
     else:
         addresses = (literal.compressed,)
 
