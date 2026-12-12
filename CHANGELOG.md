@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.5.0b2] - 2026-12-13 (베타)
+
+- Second PyPI beta: report checks (`(source mismatch)` / `(no source)` marks) and usage accounting fixes since `0.5.0b1`, plus CI hardening. No new command or flag; a person should still review every report.
 - CI: every action is pinned to a commit SHA (Dependabot keeps the pins current), workflows default to read-only `contents` permission, checkouts no longer keep the token, and jobs time out after 30 minutes. A `ruff check` step (syntax errors and pyflakes only) runs on Python 3.13; eight unused imports and variables it found are removed.
 - A test fixture no longer names its private-data sentinel `secret`, which CodeQL reported as clear-text storage of sensitive data.
 - Mark `(source mismatch)` when a sentence states as done or current (`has hired`, `now allows`, `were added`, `도입됐다`, `추가해 운영하고 있다`) what the closest source clause gives only as in progress, planned or conditional (`is hiring`, `plans to`, `예정`), or states as certain (`will staff`, `is scheduled to`) a plan the source makes `contingent on` or `subject to` something. Sentences that themselves report a recommendation or intent (`권고했다`, `이용하겠다고 답했다`) are not marked.
