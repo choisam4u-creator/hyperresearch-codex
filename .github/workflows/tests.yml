@@ -3,18 +3,27 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
+
 jobs:
   mock:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       matrix:
         python: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e .
+      - name: Lint (ruff, syntax errors and pyflakes only)
+        if: matrix.python == '3.13'
+        run: pip install ruff==0.17.7 && ruff check .
       - run: hpr --help
       - run: HPR_BACKEND=mock python -m unittest discover -s tests -p 'test*.py' -v
       - name: Quality evals
@@ -101,11 +110,14 @@ jobs:
           (cd "$RUNNER_TEMP" && "$smoke/bin/python" "$GITHUB_WORKSPACE/tests/wheel_smoke.py")
   windows:
     runs-on: windows-latest
+    timeout-minutes: 30
     env:
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - shell: bash
