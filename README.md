@@ -1,8 +1,8 @@
-베타: 자동 품질 검사가 review_required(종료 코드 3) 경고를 낼 수 있습니다. 결과를 사람이 검토하세요.
+**Beta:** the automatic quality checks can end a run with a `review_required` warning (exit code 3). Have a person review every report.
 
-![출처 수집과 검토를 거쳐 보고서로](docs/media/hyperresearch-hero.png)
+![From collecting sources, through review, to a report](docs/media/hyperresearch-hero.png)
 
-**출처 수집 · 검토 · 보고서**
+**Collect sources · review · report**
 
 
 # hyperresearch-codex

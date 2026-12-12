@@ -52,5 +52,5 @@ target-version = "py311"
 extend-exclude = ["research", "examples", "docs"]
 
 [tool.ruff.lint]
-# 문법 오류(E9)와 pyflakes(F: 안 쓰는 import·변수, 정의 안 된 이름)만 본다. 서식은 건드리지 않는다.
-select = ["E9", "F"]
+# 문법 오류(E9), pyflakes(F: 안 쓰는 import·변수, 정의 안 된 이름), except 안에서 다시 던질 때 원인 잇기(B904). 서식은 건드리지 않는다.
+select = ["E9", "F", "B904"]

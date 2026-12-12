@@ -430,14 +430,14 @@ class Run:
                 atomic_write(self.dir / "state.json", json.dumps({"step": name, "status": "usage_limit", "resets_at": error.resets_at,
                                                                   "at": time.time(), "pid": os.getpid()}, ensure_ascii=False, indent=2))
                 self.log(f"  ! {name}: 사용량 한도. 리셋 뒤 `hpr resume {self.run_id}` (예: --at '09:00')")
-                raise HardStop(str(error) + f" → 리셋 뒤 `hpr resume {self.run_id}` 로 이어 간다. 이번 단계까지의 결과는 보존됨")
+                raise HardStop(str(error) + f" → 리셋 뒤 `hpr resume {self.run_id}` 로 이어 간다. 이번 단계까지의 결과는 보존됨") from error
             except (AuthRequired, CodexMissing) as error:
                 self._record_attempt(name, size, failure_meta(error), attempt, "blocked")
                 status = "auth_required" if isinstance(error, AuthRequired) else "codex_missing"
                 atomic_write(self.dir / "state.json", json.dumps({"step": name, "status": status, "at": time.time(), "pid": os.getpid()},
                                                                   ensure_ascii=False, indent=2))
                 self.log(f"  ! {name}: {error}")
-                raise HardStop(str(error) + f" → 고친 뒤 `hpr resume {self.run_id}`. 이번 단계까지의 결과는 보존됨")
+                raise HardStop(str(error) + f" → 고친 뒤 `hpr resume {self.run_id}`. 이번 단계까지의 결과는 보존됨") from error
             except (CodexError, ValueError) as error:
                 last = error
                 self._record_attempt(name, size, failure_meta(error), attempt, "error")

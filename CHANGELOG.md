@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- The English README and the PyPI page now open with an English beta notice, hero caption and image description (they were in Korean).
+- `hpr resume` hints after a usage limit or a missing login keep the original error as the cause, so a traceback shows both. `ruff` also checks exception chaining (B904).
+
 ## [0.5.0b2] - 2026-12-13 (베타)
 
 - Second PyPI beta: report checks (`(source mismatch)` / `(no source)` marks) and usage accounting fixes since `0.5.0b1`, plus CI hardening. No new command or flag; a person should still review every report.
